@@ -46,7 +46,7 @@ class YOLODetector:
     def detect(self, image: np.ndarray) -> dict:
         if self.model is not None:
             return self._run_yolo(image)
-        return self._simulate(image)
+        return {"damage_type": "Unavailable", "confidence": None, "severity": "Unknown", "urgency": "Qualified field inspection required", "bounding_box": [], "description": "No trained weights loaded; no image prediction was performed.", "recommendations": ["Record visible field observations"], "mode": "unavailable"}
 
     def _run_yolo(self, image: np.ndarray) -> dict:
         results = self.model(image, verbose=False)[0]
@@ -60,16 +60,6 @@ class YOLODetector:
         severity = SEVERITY_RULES.get(damage_type, lambda c: "Medium")(confidence)
 
         return self._build_result(damage_type, confidence, severity, box.xyxy[0].tolist())
-
-    def _simulate(self, image: np.ndarray) -> dict:
-        """Simulation when YOLO weights not available."""
-        rng = np.random.default_rng(int(image.mean()) % 1000)
-        damage_type = rng.choice(list(CLASS_MAP.values()))
-        confidence  = float(rng.uniform(0.82, 0.97))
-        severity = SEVERITY_RULES.get(damage_type, lambda c: "Medium")(confidence)
-        h, w = image.shape[:2]
-        bbox = [w*0.2, h*0.25, w*0.75, h*0.75]
-        return self._build_result(damage_type, confidence, severity, bbox)
 
     def _build_result(self, damage_type, confidence, severity, bbox):
         return {

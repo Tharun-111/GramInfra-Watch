@@ -2,8 +2,9 @@ const mongoose = require('mongoose');
 
 const issueSchema = new mongoose.Schema({
   type: { type: String, enum: [
-    'Pothole','Streetlight Failure','Water Leak','Road Crack',
-    'Garbage Overflow','Bridge Damage','Broken Railing','Other'
+    'Road erosion / pothole','Blocked culvert / flooding','Handpump failure / no water',
+    'Tank leak / low supply','Canal blockage / breach','Light outage','Damaged roof / classroom',
+    'PHC access disruption','Toilet water / drainage','Other'
   ], required: true },
   description:  { type: String, required: true },
   location:     {

@@ -1,21 +1,23 @@
 const Alert = require('../models/Alert');
 
 const DEPT_MAP = {
-  'Pothole':            'Roads',
-  'Road Crack':         'Roads',
-  'Streetlight Failure':'Electrical',
-  'Water Leak':         'Water',
-  'Garbage Overflow':   'Sanitation',
-  'Bridge Damage':      'Infrastructure',
-  'Broken Railing':     'Infrastructure',
+  'Road erosion / pothole': 'Panchayat works',
+  'Blocked culvert / flooding': 'Panchayat works',
+  'Handpump failure / no water': 'Drinking water team',
+  'Tank leak / low supply': 'Drinking water team',
+  'Canal blockage / breach': 'Water users association',
+  'Light outage': 'Rural electrical team',
+  'Damaged roof / classroom': 'Education team',
+  'PHC access disruption': 'Health team',
+  'Toilet water / drainage': 'Sanitation team',
 };
 
 async function createSmartAlert(issue) {
-  const dept = issue.department || DEPT_MAP[issue.type] || 'Infrastructure';
+  const dept = issue.department || DEPT_MAP[issue.type] || 'Panchayat works';
   const isCritical = ['Critical', 'High'].includes(issue.severity);
 
   const alert = await Alert.create({
-    message: `${isCritical ? '🚨' : '⚠️'} ${issue.type} reported — Assigned to ${dept} Dept`,
+    message: `${isCritical ? '🚨' : '⚠️'} ${issue.type} reported — Assigned to ${dept}`,
     type: isCritical ? 'critical' : 'warning',
     department: dept,
     issue: issue._id,

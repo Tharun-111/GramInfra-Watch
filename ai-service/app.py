@@ -8,8 +8,8 @@ from models.yolo_detector import YOLODetector
 from models.predictive_model import PredictiveModel
 
 app = FastAPI(
-    title="InfraWatch AI Service",
-    description="YOLOv8 damage detection + RandomForest failure prediction",
+    title="GramInfra Watch experimental rural model service",
+    description="Experimental vision and synthetic maintenance model; not validated for real-world decisions",
     version="1.0.0"
 )
 
@@ -50,6 +50,7 @@ async def predict_failure(asset_data: dict):
     probability = predictor.predict(asset_data)
     return {
         "failure_probability": probability,
+        "mode": "synthetic-demo-not-calibrated",
         "risk_level": "High" if probability > 0.7 else "Medium" if probability > 0.4 else "Low",
         "suggested_maintenance_date": predictor.suggest_date(asset_data, probability),
         "feature_importance": predictor.get_feature_importance(),
@@ -58,7 +59,7 @@ async def predict_failure(asset_data: dict):
 
 @app.get("/health", summary="Service health check")
 def health():
-    return {"status": "ok", "model": "YOLOv8", "ml": "RandomForest"}
+    return {"status": "ok", "model": "YOLOv8" if detector.model is not None else "unavailable", "ml": "RandomForest"}
 
 
 if __name__ == "__main__":

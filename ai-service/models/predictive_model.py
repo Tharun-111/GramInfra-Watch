@@ -3,9 +3,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder
 from datetime import datetime, timedelta
 
-CONDITION_ENC = LabelEncoder().fit(["Good", "Moderate", "Critical"])
-TYPE_ENC = LabelEncoder().fit(["Road","Bridge","Streetlight","Water Pipeline",
-                                "Hospital","School","Public Toilet"])
+CONDITION_ENC = {"Good": 0, "Moderate": 1, "Critical": 2}
+TYPE_ENC = LabelEncoder().fit(["Village road", "Culvert / causeway", "Handpump / borewell", "Overhead water tank", "Irrigation canal", "Village streetlight", "Anganwadi / school", "Primary health centre", "Community toilet"])
 
 
 class PredictiveModel:
@@ -21,7 +20,7 @@ class PredictiveModel:
         ages        = np.random.randint(0, 60, n)
         days_since  = np.random.randint(0, 730, n)
         issue_count = np.random.randint(0, 20, n)
-        types       = np.random.randint(0, 7, n)
+        types       = np.random.randint(0, len(TYPE_ENC.classes_), n)
 
         X = np.column_stack([conditions, ages, days_since, issue_count, types])
         # Failure label: condition=Critical OR age>40 OR overdue maintenance OR many issues
@@ -32,10 +31,10 @@ class PredictiveModel:
 
     def predict(self, asset_data: dict) -> float:
         try:
-            condition = CONDITION_ENC.transform([asset_data.get("condition", "Good")])[0]
-            asset_type = TYPE_ENC.transform([asset_data.get("type", "Road")])[0]
-        except ValueError:
-            condition, asset_type = 0, 0
+            condition = CONDITION_ENC[asset_data.get("condition", "Good")]
+            asset_type = TYPE_ENC.transform([asset_data.get("type", "Village road")])[0]
+        except (ValueError, KeyError) as exc:
+            raise ValueError("Unknown rural facility type or condition") from exc
 
         last_maint = asset_data.get("lastMaintenance", "2020-01-01")
         try:

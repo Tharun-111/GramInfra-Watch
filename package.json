@@ -1,7 +1,7 @@
 {
   "name": "infrawatch-ai",
   "version": "1.0.0",
-  "description": "AI-powered urban infrastructure monitoring system",
+  "description": "GramInfra Watch — rural infrastructure inspection and repair",
   "scripts": {
     "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
     "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev\"",

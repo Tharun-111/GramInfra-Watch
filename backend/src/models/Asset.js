@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const assetSchema = new mongoose.Schema({
   name:       { type: String, required: true },
-  type:       { type: String, enum: ['Road','Bridge','Streetlight','Water Pipeline','Hospital','School','Public Toilet'], required: true },
+  type:       { type: String, enum: ['Village road','Culvert / causeway','Handpump / borewell','Overhead water tank','Irrigation canal','Village streetlight','Anganwadi / school','Primary health centre','Community toilet'], required: true },
   location:   {
     type:        { type: String, default: 'Point' },
     coordinates: { type: [Number], required: true },
