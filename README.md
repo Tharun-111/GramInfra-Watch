@@ -2,6 +2,8 @@
 
 **Rural infrastructure inspection and repair tracking for gram panchayats.**
 
+**Live demo:** [Open GramInfra Watch](https://tharun-graminfra.onrender.com/) (free static site, browser-local fictional data).
+
 Formerly InfraWatch AI, this project focuses on last-mile public services: village roads and causeways, handpumps and tanks, irrigation canals, solar streetlights, anganwadis, primary health centres and community sanitation. The previous urban implementation is retained in Git history and the `archive/urban-prototype` branch.
 
 ## Problem and solution
